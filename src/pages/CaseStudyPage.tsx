@@ -368,55 +368,23 @@ export function CaseStudyPage({ caseStudyId, onNavigate }: CaseStudyPageProps) {
         </section>
           </div>
 
-          <nav aria-label="More case studies" className={study.id === 'cro-ab' ? undefined : 'grid gap-4 sm:grid-cols-2'}>
+          <nav aria-label="More case studies" className={`grid sm:grid-cols-2 ${study.id === 'cro-ab' ? 'gap-3' : 'gap-4'}`}>
             {study.id === 'cro-ab' ? (
-              <fieldset className="group min-w-0">
-                <legend className="mb-2 text-sm font-medium text-[var(--cs-muted)]">Navigation style</legend>
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {([['editorial', 'Editorial'], ['tint', 'Soft tint'], ['compact', 'Compact']] as const).map(([id, label]) => (
-                    <label key={id} className="cursor-pointer">
-                      <input id={`cro-nav-${id}`} type="radio" name="cro-nav-style" defaultChecked={id === 'editorial'} className="peer sr-only" />
-                      <span className="inline-flex min-h-11 items-center rounded-full border border-[var(--cs-line)] px-4 text-sm font-medium hover:bg-[var(--cs-alt)] peer-checked:border-[var(--cs-ink)] peer-checked:bg-[var(--cs-ink)] peer-checked:text-[var(--cs-bg)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--cs-ink)]">
-                        {label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-                {([
-                  ['editorial', 'gap-3 group-has-[#cro-nav-editorial:checked]:grid'],
-                  ['tint', 'gap-3 group-has-[#cro-nav-tint:checked]:grid'],
-                  ['compact', 'divide-y divide-[var(--cs-line)] border-y border-[var(--cs-line)] sm:divide-x sm:divide-y-0 group-has-[#cro-nav-compact:checked]:grid'],
-                ] as const).map(([style, layout]) => (
-                  <div key={style} className={`hidden sm:grid-cols-2 ${layout}`}>
-                    {([
-                      ['Previous', study.prevProject, ArrowLeft, 'bg-[#e5dff5] hover:bg-[#d9cfef]'],
-                      ['Next', study.nextProject, ArrowRight, 'bg-[#deebcf] hover:bg-[#cfe2b9]'],
-                    ] as const).map(([label, project, Icon, tint]) => (
-                      <button key={label} type="button" onClick={() => onNavigate('case-study', project.id)}
-                        className={`group/link flex min-w-0 cursor-pointer items-center gap-3 text-left focus-visible:z-10 focus-visible:outline-[var(--cs-ink)] motion-safe:transition-colors ${
-                          style === 'editorial'
-                            ? 'min-h-28 justify-between rounded-2xl border border-[var(--cs-line)] bg-[var(--cs-alt)] p-5 hover:border-[var(--cs-ink)]'
-                            : style === 'tint'
-                              ? `min-h-24 rounded-[28px] p-4 text-[#1d1813] ${label === 'Next' ? 'flex-row-reverse text-right' : ''} ${tint}`
-                              : `min-h-16 px-3 py-2 hover:bg-[var(--cs-alt)] ${label === 'Next' ? 'flex-row-reverse text-right' : ''}`
-                        }`}>
-                        <span className={`grid shrink-0 place-items-center ${
-                          style === 'editorial' ? 'order-last size-10 rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)]'
-                            : style === 'tint' ? 'size-11 rounded-full bg-[#1d1813] text-[#fdfcfa]' : 'size-6'
-                        }`}>
-                          <Icon className="size-4" aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={`block text-sm ${style === 'tint' ? 'text-[#4b433b]' : 'text-[var(--cs-muted)]'}`}>{label}</span>
-                          <span className={`block wrap-break-word leading-tight ${style === 'editorial' ? 'mt-1.5 text-xl font-medium tracking-tight' : 'mt-1 text-base font-semibold'}`}>
-                            {project.title}
-                          </span>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </fieldset>
+              ([
+                ['Previous', study.prevProject, ArrowLeft],
+                ['Next', study.nextProject, ArrowRight],
+              ] as const).map(([label, project, Icon]) => (
+                <button key={label} type="button" onClick={() => onNavigate('case-study', project.id)}
+                  className="group/link flex min-h-28 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[var(--cs-line)] bg-[var(--cs-alt)] p-5 text-left hover:border-[var(--cs-ink)] focus-visible:z-10 focus-visible:outline-[var(--cs-ink)] motion-safe:transition-colors">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm text-[var(--cs-muted)]">{label}</span>
+                    <span className="mt-1.5 block text-xl leading-tight font-medium tracking-tight wrap-break-word">{project.title}</span>
+                  </span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)]">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                </button>
+              ))
             ) : ([
               ['Previous', study.prevProject, ArrowLeft, 'from-[#c3bdf0] to-[#fcc9b4]'],
               ['Next', study.nextProject, ArrowRight, 'from-[#dcef9a] to-[#7bc043]'],
