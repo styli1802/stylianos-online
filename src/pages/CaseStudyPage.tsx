@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Footer } from '../components/Footer';
 import { ProjectArtwork } from '../components/ProjectArtwork';
@@ -370,7 +370,7 @@ export function CaseStudyPage({ caseStudyId, onNavigate }: CaseStudyPageProps) {
 
           <nav aria-label="More case studies" className="grid gap-3 sm:grid-cols-2">
             {([
-              ['Previous', study.prevProject, ArrowLeft],
+              ['Previous', study.prevProject, ChevronLeft],
               ['Next', study.nextProject, ArrowRight],
             ] as const).map(([label, project, Icon]) => (
               <button key={label} type="button" onClick={() => onNavigate('case-study', project.id)}
@@ -379,7 +379,7 @@ export function CaseStudyPage({ caseStudyId, onNavigate }: CaseStudyPageProps) {
                   <span className="block text-sm text-[var(--cs-muted)]">{label}</span>
                   <span className="mt-1.5 block text-xl leading-tight font-medium tracking-tight wrap-break-word">{project.title}</span>
                 </span>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)]">
+                <span className={`grid size-10 shrink-0 place-items-center rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)] ${label === 'Previous' ? '-order-1' : ''}`}>
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
               </button>
