@@ -1,0 +1,4 @@
+slug,sort_order,period,role,company,description,badge,related_case_study
+compare-the-market,1,2022–2023,Senior Product Designer,Compare the Market,Built the Suricata design system for 15+ teams and simplified insurance comparison & checkout flows.,68% engagement lift,suricata
+id-mobile,2,2021–2022,UI/UX Design Manager,iD Mobile,Led 3 designers across 4 product teams serving 500K+ B2C users and embedded WCAG 2.1 AA accessibility.,NPS 62 → 84,id-mobile
+currys-carphone,3,2016–2021,UI/UX Designer,Currys / Carphone,"Designed the ML personalisation engine, AR Point & Place camera UX, and checkout across 7,000+ products.",3× ML conversion lift,ai-personalisation

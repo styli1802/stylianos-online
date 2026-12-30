@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@theme {
+  /* Place licensed Platform webfont files in /public/fonts/ and add @font-face declarations if self-hosting */
+  --font-display: "Platform", "Platform Web", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Platform", "Platform Web", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Google Labs-inspired neutral & category palette (labs.google) */
+  --color-cream: #f3efea;
+  --color-cream-muted: #e8dfd5;
+  --color-cream-border: #e8dfd5;
+  --color-sand-card: #ddd3c7;
+  --color-ink: #1a1a1a;
+  --color-ink-body: #323232;
+  --color-ink-muted: #5f6368;
+  --color-navy: #141414;
+  --color-navy-soft: #232323;
+  --color-mint: #48f08b;
+  --color-mint-soft: #c5f9da;
+  --color-blue-lab: #5e9bff;
+  --color-blue-soft: #ccdcff;
+  --color-blue-deep: #1b4ea1;
+  --color-amber-blob: #fcc934;
+  --color-amber-soft: #ffe28d;
+  --color-pink-blob: #ffbdf9;
+  --color-pink-vivid: #f267eb;
+  --color-coral-blob: #ff7a45;
+  --color-burgundy: #ff7a45;
+  --color-slate-blob: #1b4ea1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Dark theme aligned with labs.google dark category surface (#1a1a1a / #232323 / #3c3c3c) */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #1a1a1a;
+  color: #f3efea;
+}
+
+html[data-theme="dark"] .bg-\[\#f7f5ee\],
+html[data-theme="dark"] .bg-\[\#f3efea\] {
+  background-color: #1a1a1a;
+}
+
+html[data-theme="dark"] .bg-\[\#f7f5ee\]\/90,
+html[data-theme="dark"] .bg-\[\#f7f5ee\]\/70,
+html[data-theme="dark"] .bg-\[\#f3efea\]\/90,
+html[data-theme="dark"] .bg-\[\#f3efea\]\/70,
+html[data-theme="dark"] .bg-\[\#e8dfd5\]\/70 {
+  background-color: rgba(26, 26, 26, 0.86);
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: #232323;
+}
+
+html[data-theme="dark"] .bg-\[\#f5f3ed\],
+html[data-theme="dark"] .bg-\[\#ece9e0\],
+html[data-theme="dark"] .bg-\[\#e8dfd5\],
+html[data-theme="dark"] .bg-\[\#e8dfd5\]\/75,
+html[data-theme="dark"] .bg-\[\#faf9f5\],
+html[data-theme="dark"] .bg-\[\#f6f4ef\],
+html[data-theme="dark"] .bg-\[\#f3f1ec\],
+html[data-theme="dark"] .bg-\[\#f8f6f2\] {
+  background-color: #2d2d2d;
+}
+
+html[data-theme="dark"] .bg-\[\#141414\] {
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#f3f1ec\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#ece9e0\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#e8dfd5\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#ddd3c7\]:hover {
+  background-color: #3c3c3c;
+}
+
+html[data-theme="dark"] .border-\[\#e2ddd2\],
+html[data-theme="dark"] .border-\[\#e2ddd2\]\/80,
+html[data-theme="dark"] .border-\[\#e8dfd5\],
+html[data-theme="dark"] .border-\[\#e8dfd5\]\/80,
+html[data-theme="dark"] .border-\[\#ece9e0\],
+html[data-theme="dark"] .border-\[\#e6e2d8\],
+html[data-theme="dark"] .border-\[\#ded9ce\],
+html[data-theme="dark"] .border-\[\#ddd3c7\] {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+html[data-theme="dark"] .divide-\[\#e8dfd5\] > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-\[\#ece9e0\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .text-\[\#161513\],
+html[data-theme="dark"] .text-\[\#121b28\],
+html[data-theme="dark"] .text-\[\#1a1a1a\] {
+  color: #f3efea;
+}
+
+html[data-theme="dark"] .hover\:text-\[\#1a1a1a\]:not(.hover\:bg-white):hover,
+html[data-theme="dark"] .hover\:text-\[\#161513\]:not(.hover\:bg-white):hover,
+html[data-theme="dark"] .hover\:text-\[\#121b28\]:not(.hover\:bg-white):hover {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .text-\[\#262421\],
+html[data-theme="dark"] .text-\[\#323232\] {
+  color: #e4e0d8;
+}
+
+html[data-theme="dark"] .text-\[\#5d5b55\],
+html[data-theme="dark"] .text-\[\#4f524c\],
+html[data-theme="dark"] .text-\[\#4d524c\],
+html[data-theme="dark"] .text-\[\#4e4e4e\],
+html[data-theme="dark"] .text-\[\#7a766e\],
+html[data-theme="dark"] .text-\[\#6e6a62\],
+html[data-theme="dark"] .text-\[\#5f6368\] {
+  color: #b8b6b1;
+}
+
+html[data-theme="dark"] .text-\[\#0c9f59\],
+html[data-theme="dark"] .text-\[\#0d8a42\] {
+  color: #48f08b;
+}
+
+/* Primary solid buttons invert cleanly on dark canvas without affecting dark card containers */
+html[data-theme="dark"] button.bg-\[\#1a1a1a\].text-white,
+html[data-theme="dark"] button.bg-\[\#161513\].text-white,
+html[data-theme="dark"] a.bg-\[\#1a1a1a\].text-white,
+html[data-theme="dark"] a.bg-\[\#161513\].text-white {
+  background-color: #f3efea;
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] button.bg-\[\#1a1a1a\].text-white:hover,
+html[data-theme="dark"] button.bg-\[\#161513\].text-white:hover,
+html[data-theme="dark"] a.bg-\[\#1a1a1a\].text-white:hover,
+html[data-theme="dark"] a.bg-\[\#161513\].text-white:hover {
+  background-color: #ddd3c7;
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] button.hover\:bg-\[\#1a1a1a\]:hover,
+html[data-theme="dark"] button.hover\:bg-\[\#161513\]:hover {
+  background-color: #f3efea;
+  color: #1a1a1a;
+}
+
+/* Keep dark-ink labels inside Google Labs pastel accent buttons/cards legible in dark mode */
+html[data-theme="dark"] .gl-accent-ink,
+html[data-theme="dark"] .gl-accent-ink .text-\[\#1a1a1a\],
+html[data-theme="dark"] .gl-accent-ink .text-\[\#323232\],
+html[data-theme="dark"] .gl-accent-ink .text-\[\#5f6368\] {
+  color: #1a1a1a;
+}
+
+/* Inverted light pills, avatars, and active underlines that must stay light on dark canvas */
+html[data-theme="dark"] .gl-pill-light {
+  background-color: #f3efea;
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] .gl-underline-light {
+  background-color: #f3efea;
+}
+
+/* Hero slide indicator dots on dark canvas */
+html[data-theme="dark"] [role="tablist"][aria-label="Hero slides"] button[aria-selected="true"] {
+  background-color: #f3efea;
+}
+
+html[data-theme="dark"] [role="tablist"][aria-label="Hero slides"] button[aria-selected="false"] {
+  background-color: rgba(243, 239, 234, 0.35);
+}
+
+html[data-theme="dark"] [role="tablist"][aria-label="Hero slides"] button[aria-selected="false"]:hover {
+  background-color: rgba(243, 239, 234, 0.6);
+}
+
+html[data-theme="dark"] .from-\[\#f3efea\]\/50,
+html[data-theme="dark"] .from-\[\#f7f5ee\]\/50 {
+  --tw-gradient-from: rgba(26, 26, 26, 0.7);
+}
+
+html[data-theme="dark"] .via-\[\#f3efea\]\/70,
+html[data-theme="dark"] .via-\[\#f7f5ee\]\/70 {
+  --tw-gradient-via: rgba(26, 26, 26, 0.84);
+}
+
+html[data-theme="dark"] .to-\[\#f3efea\],
+html[data-theme="dark"] .to-\[\#f7f5ee\] {
+  --tw-gradient-to: #1a1a1a;
+}
+
+/* Dark atmospheric backdrop scrims for hero, banner & footer */
+html[data-theme="dark"] .landscape-frame {
+  background-color: #1a1a1a;
+}
+
+html[data-theme="dark"] .landscape-scrim {
+  background-color: rgba(26, 26, 26, 0.56);
+}
+
+html[data-theme="dark"] .landscape-fade-bottom {
+  background-image: linear-gradient(
+    to top,
+    #1a1a1a 0%,
+    rgba(26, 26, 26, 0.84) 48%,
+    transparent 100%
+  );
+}
+
+html[data-theme="dark"] .landscape-footer-scrim {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 0.88) 0%,
+    rgba(26, 26, 26, 0.74) 50%,
+    rgba(26, 26, 26, 0.9) 100%
+  );
+}
+
+html[data-theme="dark"] .hero-radial-veil {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(26, 26, 26, 0.78) 0%,
+    rgba(26, 26, 26, 0.44) 54%,
+    transparent 84%
+  );
+}
+
+html[data-theme="dark"] .about-hero-scrim {
+  background-image: linear-gradient(
+    to right,
+    rgba(26, 26, 26, 0.88) 0%,
+    rgba(26, 26, 26, 0.65) 55%,
+    rgba(26, 26, 26, 0.35) 100%
+  );
+}
+
+/* Keep light mockup thumbnails crisp inside dark mode */
+html[data-theme="dark"] .artwork-light-surface .bg-white,
+html[data-theme="dark"] .artwork-light-surface .bg-white\/90,
+html[data-theme="dark"] .artwork-light-surface .bg-white\/95 {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] .artwork-light-surface .text-\[\#1a1a1a\],
+html[data-theme="dark"] .artwork-light-surface .text-\[\#161513\] {
+  color: #1a1a1a;
+}
+
+html[data-theme="dark"] .artwork-light-surface .text-\[\#5f6368\],
+html[data-theme="dark"] .artwork-light-surface .text-\[\#5d5b55\] {
+  color: #5f6368;
+}
+
+/* Brand SVG logo: crisp dark mark on light surfaces, crisp white mark on dark surfaces */
+.brand-logo {
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .brand-logo {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/* Google Labs-inspired layered floating ambient background shapes */
+@keyframes labs-float-x {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(var(--labs-amp-x, 18px));
+  }
+  75% {
+    transform: translateX(calc(var(--labs-amp-x, 18px) * -1));
+  }
+}
+
+@keyframes labs-float-y {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(var(--labs-amp-y, 20px));
+  }
+  75% {
+    transform: translateY(calc(var(--labs-amp-y, 20px) * -1));
+  }
+}
+
+@keyframes labs-float-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(var(--labs-amp-r, 9deg));
+  }
+  75% {
+    transform: rotate(calc(var(--labs-amp-r, 9deg) * -1));
+  }
+}
+
+.labs-shape-a {
+  --labs-amp-x: 18px;
+  --labs-amp-y: 22px;
+  --labs-amp-r: 10deg;
+  animation-name: labs-float-x, labs-float-y, labs-float-r;
+  animation-duration: 7.5s, 13.1s, 10.7s;
+  animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite, infinite;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-b {
+  --labs-amp-x: 22px;
+  --labs-amp-y: 16px;
+  --labs-amp-r: 8deg;
+  animation-name: labs-float-x, labs-float-y, labs-float-r;
+  animation-duration: 9.2s, 16.4s, 13.1s;
+  animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite, infinite;
+  animation-direction: reverse, normal, reverse;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-c {
+  --labs-amp-x: 14px;
+  --labs-amp-y: 24px;
+  --labs-amp-r: 12deg;
+  animation-name: labs-float-x, labs-float-y, labs-float-r;
+  animation-duration: 8.4s, 14.9s, 11.8s;
+  animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite, infinite;
+  animation-direction: normal, reverse, normal;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-d {
+  --labs-amp-x: 20px;
+  --labs-amp-y: 18px;
+  --labs-amp-r: 7deg;
+  animation-name: labs-float-x, labs-float-y, labs-float-r;
+  animation-duration: 10.3s, 18.2s, 14.5s;
+  animation-timing-function: ease-in-out, ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite, infinite;
+  animation-direction: reverse, reverse, normal;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .labs-shape-a,
+  .labs-shape-b,
+  .labs-shape-c,
+  .labs-shape-d {
+    animation: none;
+  }
+}

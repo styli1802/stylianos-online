@@ -1,0 +1,115 @@
+{
+  "name": "stylianos Portfolio Design Tokens",
+  "version": "1.0.0",
+  "typography": {
+    "fontFamilies": {
+      "display": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans",
+      "editorial": "Newsreader",
+      "mono": "JetBrains Mono"
+    },
+    "note": "Original CSS lists Platform / Platform Web first with Plus Jakarta Sans as Google Font fallback. Plus Jakarta Sans, Newsreader, and JetBrains Mono are all built into Framer.",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "styles": {
+      "heroDisplay": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 800,
+        "fontSize": "clamp(40px, 5.4vw, 68.8px)",
+        "lineHeight": 1.03,
+        "letterSpacing": "-0.04em"
+      },
+      "sectionHeading": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 800,
+        "fontSize": "54px",
+        "lineHeight": 1.08,
+        "letterSpacing": "-0.035em"
+      },
+      "cardTitle": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 800,
+        "fontSize": "22px",
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.025em"
+      },
+      "eyebrow": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 600,
+        "fontSize": "11px",
+        "lineHeight": 1.2,
+        "letterSpacing": "0.14em",
+        "textTransform": "uppercase"
+      },
+      "body": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 400,
+        "fontSize": "16px",
+        "lineHeight": 1.6
+      },
+      "bodySmall": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontWeight": 400,
+        "fontSize": "14px",
+        "lineHeight": 1.55
+      }
+    }
+  },
+  "color": {
+    "light": {
+      "cream": "#f7f5ee",
+      "creamMuted": "#ece9e0",
+      "creamBorder": "#e2ddd2",
+      "surface": "#ffffff",
+      "surfaceSoft": "#f5f3ed",
+      "ink": "#161513",
+      "inkMuted": "#5d5b55",
+      "inkSubtle": "#7a766e",
+      "navy": "#121b28",
+      "navySoft": "#1c283a"
+    },
+    "dark": {
+      "background": "#0b0b0c",
+      "surface": "#16171a",
+      "surfaceMuted": "#202226",
+      "border": "#2b2d32",
+      "ink": "#f4f2ec",
+      "inkMuted": "#a6a39a"
+    },
+    "accents": {
+      "mint": "#38eb84",
+      "mintSoft": "#bceec8",
+      "amberBlob": "#f4b83a",
+      "blueBlob": "#4c8bf5",
+      "pinkBlob": "#d9a0b0",
+      "magentaBlob": "#f08be8",
+      "burgundy": "#9b3b55",
+      "slateBlob": "#344257",
+      "sandCard": "#efe5ce"
+    }
+  },
+  "radius": {
+    "cardArtwork": "18px",
+    "experienceCard": "22px",
+    "carouselCard": "28px",
+    "shapeLarge": "52px",
+    "pill": "9999px"
+  },
+  "layout": {
+    "maxWidthContent": "1360px",
+    "maxWidthWide": "1440px",
+    "maxWidthHero": "760px",
+    "maxWidthStatement": "820px",
+    "horizontalPaddingMobile": "24px",
+    "horizontalPaddingDesktop": "40px"
+  },
+  "elevation": {
+    "carouselCardActive": "0 24px 60px rgba(22, 21, 19, 0.12)",
+    "carouselCardSide": "0 14px 34px rgba(22, 21, 19, 0.08)"
+  }
+}

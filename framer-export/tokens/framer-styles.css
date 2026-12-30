@@ -1,0 +1,95 @@
+/* Paste inside Framer → Site Settings → Custom Code → Start of <head> (wrapped in <style>) */
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #f7f5ee;
+  --color-cream-muted: #ece9e0;
+  --color-cream-border: #e2ddd2;
+  --color-ink: #161513;
+  --color-ink-muted: #5d5b55;
+  --color-navy: #121b28;
+  --color-navy-soft: #1c283a;
+  --color-mint: #38eb84;
+  --color-mint-soft: #bceec8;
+  --color-amber-blob: #f4b83a;
+  --color-pink-blob: #d9a0b0;
+  --color-burgundy: #9b3b55;
+  --color-slate-blob: #344257;
+  --color-sand-card: #efe5ce;
+}
+
+.brand-logo {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .brand-logo {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+@keyframes labs-float-x {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(var(--labs-amp-x, 18px)); }
+  75% { transform: translateX(calc(var(--labs-amp-x, 18px) * -1)); }
+}
+
+@keyframes labs-float-y {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(var(--labs-amp-y, 20px)); }
+  75% { transform: translateY(calc(var(--labs-amp-y, 20px) * -1)); }
+}
+
+@keyframes labs-float-r {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(var(--labs-amp-r, 9deg)); }
+  75% { transform: rotate(calc(var(--labs-amp-r, 9deg) * -1)); }
+}
+
+.labs-shape-a {
+  --labs-amp-x: 18px;
+  --labs-amp-y: 22px;
+  --labs-amp-r: 10deg;
+  animation: labs-float-x 7.5s ease-in-out infinite, labs-float-y 13.1s ease-in-out infinite, labs-float-r 10.7s ease-in-out infinite;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-b {
+  --labs-amp-x: 22px;
+  --labs-amp-y: 16px;
+  --labs-amp-r: 8deg;
+  animation: labs-float-x 9.2s ease-in-out infinite reverse, labs-float-y 16.4s ease-in-out infinite, labs-float-r 13.1s ease-in-out infinite reverse;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-c {
+  --labs-amp-x: 14px;
+  --labs-amp-y: 24px;
+  --labs-amp-r: 12deg;
+  animation: labs-float-x 8.4s ease-in-out infinite, labs-float-y 14.9s ease-in-out infinite reverse, labs-float-r 11.8s ease-in-out infinite;
+  animation-composition: add;
+  will-change: transform;
+}
+
+.labs-shape-d {
+  --labs-amp-x: 20px;
+  --labs-amp-y: 18px;
+  --labs-amp-r: 7deg;
+  animation: labs-float-x 10.3s ease-in-out infinite reverse, labs-float-y 18.2s ease-in-out infinite reverse, labs-float-r 14.5s ease-in-out infinite;
+  animation-composition: add;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labs-shape-a,
+  .labs-shape-b,
+  .labs-shape-c,
+  .labs-shape-d {
+    animation: none;
+  }
+}
