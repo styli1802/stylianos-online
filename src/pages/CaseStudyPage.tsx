@@ -368,34 +368,20 @@ export function CaseStudyPage({ caseStudyId, onNavigate }: CaseStudyPageProps) {
         </section>
           </div>
 
-          <nav aria-label="More case studies" className={`grid sm:grid-cols-2 ${study.id === 'cro-ab' ? 'gap-3' : 'gap-4'}`}>
-            {study.id === 'cro-ab' ? (
-              ([
-                ['Previous', study.prevProject, ArrowLeft],
-                ['Next', study.nextProject, ArrowRight],
-              ] as const).map(([label, project, Icon]) => (
-                <button key={label} type="button" onClick={() => onNavigate('case-study', project.id)}
-                  className="group/link flex min-h-28 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[var(--cs-line)] bg-[var(--cs-alt)] p-5 text-left hover:border-[var(--cs-ink)] focus-visible:z-10 focus-visible:outline-[var(--cs-ink)] motion-safe:transition-colors">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-[var(--cs-muted)]">{label}</span>
-                    <span className="mt-1.5 block text-xl leading-tight font-medium tracking-tight wrap-break-word">{project.title}</span>
-                  </span>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)]">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                </button>
-              ))
-            ) : ([
-              ['Previous', study.prevProject, ArrowLeft, 'from-[#c3bdf0] to-[#fcc9b4]'],
-              ['Next', study.nextProject, ArrowRight, 'from-[#dcef9a] to-[#7bc043]'],
-            ] as const).map(([label, project, Icon, gradient]) => (
+          <nav aria-label="More case studies" className="grid gap-3 sm:grid-cols-2">
+            {([
+              ['Previous', study.prevProject, ArrowLeft],
+              ['Next', study.nextProject, ArrowRight],
+            ] as const).map(([label, project, Icon]) => (
               <button key={label} type="button" onClick={() => onNavigate('case-study', project.id)}
-                className={`flex min-h-50 cursor-pointer flex-col items-start justify-between rounded-2xl bg-linear-to-br p-6 text-left text-[#1d1813] hover:shadow-md motion-safe:transition-transform motion-safe:hover:-translate-y-1 ${gradient}`}>
-                <span>
-                  <span className="block text-sm">{label}</span>
-                  <span className="mt-2 block text-[1.55rem] leading-tight font-medium tracking-[-0.04em]">{project.title}</span>
+                className="group/link flex min-h-28 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[var(--cs-line)] bg-[var(--cs-alt)] p-5 text-left hover:border-[var(--cs-ink)] focus-visible:z-10 focus-visible:outline-[var(--cs-ink)] motion-safe:transition-colors">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-[var(--cs-muted)]">{label}</span>
+                  <span className="mt-1.5 block text-xl leading-tight font-medium tracking-tight wrap-break-word">{project.title}</span>
                 </span>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">View <Icon className="size-4" aria-hidden="true" /></span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--cs-line)] group-hover/link:bg-[var(--cs-card)]">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
               </button>
             ))}
           </nav>
