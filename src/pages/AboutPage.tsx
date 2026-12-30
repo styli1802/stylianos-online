@@ -217,20 +217,41 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             >
               <div className="md:col-span-4">
                 <p className="font-mono text-[11px] font-medium tracking-wider text-[#5f6368] uppercase">
-                  {entry.period}
+                  {entry.period === 'EARLIER CAREER' ? '2006–2016' : entry.period}
                 </p>
                 <h3 className="mt-1.5 font-display text-xl font-extrabold tracking-tight text-[#1a1a1a]">
-                  {entry.role}
+                  {entry.period === 'EARLIER CAREER' ? 'Earlier Career' : entry.role}
                 </h3>
-                <p className="mt-0.5 text-sm text-[#5f6368]">
-                  {entry.organization}
-                </p>
+                {entry.period !== 'EARLIER CAREER' && (
+                  <p className="mt-0.5 text-sm text-[#5f6368]">
+                    {entry.organization}
+                  </p>
+                )}
               </div>
 
               <div className="md:col-span-8">
                 <p className="text-sm leading-relaxed text-[#4e4e4e] md:text-[15px]">
                   {entry.description}
                 </p>
+                {entry.period === 'EARLIER CAREER' && (
+                  <ul className="mt-4 divide-y divide-[#e8dfd5] border-t border-[#e8dfd5]">
+                    {[
+                      ['Creative Digital Designer', 'Algebra Consulting', '2016'],
+                      ['UI/UX Designer', 'Webarts', '2015'],
+                      ['UI/UX Designer', 'Falcon Brokers (Financial Services)', '2012–2015'],
+                      ['Stage & Set Designer (TV, Theatre & Events)', 'AVS/Stagecraft', '2008–2012'],
+                      ['Visual 3D Immersive Designer', 'Hypermedia', '2006–2008'],
+                    ].map(([role, organization, period]) => (
+                      <li key={organization} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-sm leading-relaxed">
+                        <span className="min-w-0">
+                          <span className="font-semibold text-[#1a1a1a]">{role}</span>
+                          <span className="text-[#4e4e4e]"> — {organization}</span>
+                        </span>
+                        <span className="shrink-0 text-[#5f6368] tabular-nums">{period}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {entry.links.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-2">
                     {entry.links.map((link) => (
