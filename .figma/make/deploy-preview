@@ -1,6 +1,0 @@
-#!/bin/sh
-set -eu
-
-npm run build
-test -f dist/index.html
-exec figma make deploy-preview --build-dir dist

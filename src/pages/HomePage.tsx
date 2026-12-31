@@ -16,6 +16,7 @@ import {
   CONTACT_LINKEDIN,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  EXPERIENCE_HIGHLIGHTS,
   HERO_SLIDES,
   PORTFOLIO_PROJECTS,
 } from '../data/stylianosData';
@@ -28,6 +29,9 @@ import {
   PROJECT_FILTERS,
   filterPortfolioProjects,
 } from '../utils/portfolioLogic';
+import ctmAdBg from '../assets/images/ctm_ad_bg_1798561896752.jpg';
+import idMobileAdBg from '../assets/images/id_mobile_ad_bg_1798561896529.jpg';
+import currysAdBg from '../assets/images/currys_ad_bg_1798561896068.jpg';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, caseStudyId?: string) => void;
@@ -39,99 +43,6 @@ const FILTER_ACTIVE_CLASSES: Record<ProjectFilter, string> = {
   'Design Systems': 'gl-accent-ink bg-[#48f08b] text-[#1a1a1a]',
   'AI & AR': 'gl-accent-ink bg-[#ffbdf9] text-[#1a1a1a]',
 };
-
-const assetPathPrefix = '/assets/experience';
-const RETAIL_SCRIM = 'linear-gradient(0deg, rgb(7, 3, 12) 0%, rgba(7, 3, 12, 0.88) 22%, rgba(7, 3, 12, 0.26) 44%, rgba(7, 3, 12, 0) 66%, rgba(7, 3, 12, 0.34) 100%)';
-const EXPERIENCE_CARDS = [
-  {
-    company: 'Compare the Market', role: 'Senior Product Designer',
-    period: '2022–2023', industry: 'Financial comparison',
-    description: 'Led design for financial comparison across app and web, and built the design system.',
-    caseStudyId: 'suricata', photo: `${assetPathPrefix}/ae5690fd4211226e.png`,
-    logo: `${assetPathPrefix}/f9405ee91c8e7a0e.png`, logoWidth: 115, logoHeight: 33,
-    photoClass: 'inset-0 h-full w-full object-cover', surface: '#050b18',
-    scrim: 'linear-gradient(0deg, rgb(4, 8, 18) 0%, rgba(4, 8, 18, 0.88) 22%, rgba(4, 8, 18, 0.28) 44%, rgba(4, 8, 18, 0) 66%, rgba(4, 8, 18, 0.34) 100%)',
-  },
-  {
-    company: 'iD Mobile', role: 'UI/UX Design Manager',
-    period: '2021–2022', industry: 'MVNO - telecom',
-    description: 'Directed the iOS and Android app redesign, including billing and data management.',
-    caseStudyId: 'id-mobile', photo: `${assetPathPrefix}/0b8bacf821cc465b.png`,
-    logo: `${assetPathPrefix}/61d1dd2a1bc3364e.png`, logoWidth: 107.992, logoHeight: 31,
-    photoClass: 'inset-0 h-full w-full object-cover', surface: '#04120e',
-    scrim: 'linear-gradient(0deg, rgb(3, 13, 10) 0%, rgba(3, 13, 10, 0.88) 22%, rgba(3, 13, 10, 0.24) 44%, rgba(3, 13, 10, 0) 66%, rgba(3, 13, 10, 0.38) 100%)',
-  },
-  {
-    company: 'Currys / Carphone', role: 'Senior UI/UX Designer',
-    period: '2016–2021', industry: 'Retail e-commerce',
-    description: 'Owned checkout and post-purchase design, and designed personalised recommendations.',
-    caseStudyId: 'ai-personalisation', photo: `${assetPathPrefix}/01bd906bf0d9646b.png`,
-    logo: `${assetPathPrefix}/1a304b9a32d56dd4.png`, logoWidth: 109.615, logoHeight: 30,
-    photoClass: 'inset-x-0 top-7 h-[calc(100%-28px)] w-full object-cover', surface: '#0d0615', scrim: RETAIL_SCRIM,
-  },
-  {
-    company: 'London Muslim Shopping Festival', role: 'Brand Identity Lead',
-    period: 'May–Nov 2016', industry: 'Events & exhibitions',
-    description: 'Led the festival’s brand identity across the website, venue and exhibition.',
-    photo: `${assetPathPrefix}/0b8f8a09f7037e4a.png`,
-    logo: `${assetPathPrefix}/9a6b86cb100f3d1a.png`, logoWidth: 109.615, logoHeight: 30, logoClass: 'mix-blend-luminosity object-cover',
-    photoClass: '-left-[4.81%] -top-[3.47%] h-[103.47%] w-[109.62%] object-bottom', surface: '#0d0615', scrim: RETAIL_SCRIM,
-  },
-  {
-    company: 'Webarts', role: 'UI/UX Designer',
-    period: '2015', industry: 'Digital agency',
-    description: 'Designed user interfaces and experiences in a digital agency setting.',
-    photo: `${assetPathPrefix}/c9dd7de55a3a11a2.png`,
-    logo: `${assetPathPrefix}/95a1e3458fcfb669.png`, logoWidth: 109.615, logoHeight: 30, logoClass: 'object-contain',
-    photoClass: 'left-0 top-[-9.38%] h-[124.21%] w-full', surface: '#0d0615', scrim: RETAIL_SCRIM,
-  },
-];
-
-const EXPERIENCE_PILL = 'inline-flex items-center gap-1 rounded-full border border-white/18 bg-black/28 px-3.5 py-1.5 text-[11px] leading-[16.5px] tracking-[-0.11px] text-white backdrop-blur-[12px]';
-
-function ExperienceCard({ item, onOpen }: { item: (typeof EXPERIENCE_CARDS)[number]; onOpen: () => void }) {
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const [logoFailed, setLogoFailed] = useState(false);
-
-  return (
-    <article
-      className="relative isolate flex min-h-[520px] min-w-0 flex-col overflow-hidden rounded-[28px] border border-white/12 p-5 font-['Platform:Medium','Plus_Jakarta_Sans',sans-serif] font-medium text-white shadow-[0_24px_60px_-24px_#0000007a] motion-safe:transition-transform motion-safe:hover:-translate-y-1 sm:p-7"
-      style={{ backgroundColor: item.surface }}
-    >
-      {!photoFailed && (
-        <img src={item.photo} alt="" loading="lazy" decoding="async" onError={() => setPhotoFailed(true)}
-          className={`pointer-events-none absolute max-w-none ${item.photoClass}`} />
-      )}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: item.scrim }} />
-      <div className="relative">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={EXPERIENCE_PILL}>
-            {item.period}
-            <span aria-hidden="true" style={{ fontVariationSettings: '"CTGR" 0, "wdth" 100' }}>→</span>
-          </span>
-          <span className={EXPERIENCE_PILL}>{item.industry}</span>
-        </div>
-        {logoFailed ? (
-          <p className="mt-4 text-[15px] leading-[19px]">{item.company}</p>
-        ) : (
-          <img src={item.logo} alt="" loading="lazy" decoding="async" onError={() => setLogoFailed(true)}
-            className={`mt-[16.5px] ${item.logoClass ?? 'object-cover'}`}
-            style={{ width: item.logoWidth, height: item.logoHeight }} />
-        )}
-      </div>
-      <div className="relative mt-auto pt-28">
-        <p className="text-[15px] leading-[19px] text-white/82">{item.company}</p>
-        <h3 className="mt-1 font-[inherit] text-[24px] leading-[29px] font-medium tracking-[-0.7182px] text-white">
-          {item.role}
-        </h3>
-        <p className="mt-[7px] text-base leading-[22px] text-[#ffffffe0]">{item.description}</p>
-      </div>
-      <button type="button" onClick={onOpen}
-        aria-label={`${item.role} at ${item.company}: ${item.caseStudyId ? 'view case study' : 'view experience'}`}
-        className="absolute inset-0 cursor-pointer rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset" />
-    </article>
-  );
-}
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
@@ -148,13 +59,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
     document
       .getElementById('experience-impact')
       ?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const openCareerTimeline = () => {
-    onNavigate('about');
-    window.setTimeout(() => {
-      document.getElementById('career-timeline')?.scrollIntoView();
-    }, 120);
   };
 
   return (
@@ -309,7 +213,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={openCareerTimeline}
+                onClick={() => {
+                  onNavigate('about');
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('career-timeline')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }, 120);
+                }}
                 className="min-h-[44px] rounded-full bg-[#1a1a1a] px-7 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#323232] cursor-pointer"
               >
                 Work experience
@@ -325,11 +236,83 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-6 min-[720px]:grid-cols-2 lg:grid-cols-3">
-            {EXPERIENCE_CARDS.map(item => (
-              <ExperienceCard key={item.company} item={item}
-                onOpen={() => item.caseStudyId ? onNavigate('case-study', item.caseStudyId) : openCareerTimeline()} />
-            ))}
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {EXPERIENCE_HIGHLIGHTS.map((item) => {
+              const cardTheme =
+                item.caseStudyId === 'suricata'
+                  ? {
+                      baseClass: 'bg-[#050b18]',
+                      scrimClass:
+                        'bg-[linear-gradient(to_top,#040812_0%,rgba(4,8,18,0.88)_22%,rgba(4,8,18,0.28)_44%,transparent_66%,rgba(4,8,18,0.34)_100%)]',
+                      bgSrc: ctmAdBg,
+                      bgAlt:
+                        'Compare the Market campaign photo featuring Aleksandr the meerkat and brand logo',
+                      bgClass: 'inset-0 h-full w-full object-[50%_22%]',
+                    }
+                  : item.caseStudyId === 'id-mobile'
+                    ? {
+                        baseClass: 'bg-[#04120e]',
+                        scrimClass:
+                          'bg-[linear-gradient(to_top,#030d0a_0%,rgba(3,13,10,0.88)_22%,rgba(3,13,10,0.24)_44%,transparent_66%,rgba(3,13,10,0.38)_100%)]',
+                        bgSrc: idMobileAdBg,
+                        bgAlt:
+                          'iD Mobile campaign photo featuring smiling spokesperson in yellow shirt under spotlight with brand logo',
+                        bgClass: 'inset-0 h-full w-full object-[50%_10%]',
+                      }
+                    : {
+                        baseClass: 'bg-[#0d0615]',
+                        scrimClass:
+                          'bg-[linear-gradient(to_top,#07030c_0%,rgba(7,3,12,0.88)_22%,rgba(7,3,12,0.26)_44%,transparent_66%,rgba(7,3,12,0.34)_100%)]',
+                        bgSrc: currysAdBg,
+                        bgAlt:
+                          'Currys campaign photo featuring smiling tech expert in purple uniform with brand logo',
+                        bgClass:
+                          'inset-x-0 top-7 h-[calc(100%-1.75rem)] w-full object-top [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%)]',
+                      };
+
+              return (
+                <article
+                  key={item.company}
+                  className={`group relative flex min-h-[470px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/12 p-6 text-left text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.48)] transition-transform duration-300 hover:-translate-y-1 sm:p-7 md:min-h-[520px] ${cardTheme.baseClass}`}
+                >
+                  {/* Full-bleed campaign ad background photo */}
+                  <img
+                    src={cardTheme.bgSrc}
+                    alt={cardTheme.bgAlt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className={`pointer-events-none absolute object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${cardTheme.bgClass}`}
+                  />
+
+                  {/* Subtle top/bottom gradient scrim keeping pills, logos, and titles crystal-clear */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 ${cardTheme.scrimClass}`}
+                  />
+
+                  {/* Top-left frosted glass pills matching reference */}
+                  <div className="relative z-10 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/18 bg-black/28 px-3.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-white backdrop-blur-md tabular-nums">
+                      <span>{item.period}</span>
+                      <span aria-hidden="true">→</span>
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-white/18 bg-black/28 px-3.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-white backdrop-blur-md">
+                      {item.role}
+                    </span>
+                  </div>
+
+                  {/* Bottom-left title & clean metric line */}
+                  <div className="relative z-10 mt-auto pt-44">
+                    <h3 className="font-display text-[clamp(1.5rem,1.9vw,1.95rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
+                      {item.company}
+                    </h3>
+                    <p className="mt-1.5 text-[13.5px] font-medium tracking-[-0.01em] text-white/78">
+                      {item.badge}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

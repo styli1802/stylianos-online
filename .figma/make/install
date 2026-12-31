@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
-  exec npm ci
-fi
-# The unlocked import declares an older esbuild than Vite's optional peer.
-# The project's Vite config uses the default pipeline, not esbuild.
-exec npm install --no-package-lock --legacy-peer-deps
